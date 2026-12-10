@@ -1,6 +1,6 @@
 {
   "message": {
-    "generated_at": "2026-12-10T04:25:20+00:00",
+    "generated_at": "2026-12-10T20:00:18+00:00",
     "meta": {
       "source": "offline-fallback",
       "requested_source": "online",
@@ -10,18 +10,18 @@
       "generation_unit": "Wh",
       "market_unit": "usd_per_kwh",
       "anomaly_z": 3.0,
-      "observed_generation_wh": 1.086,
+      "observed_generation_wh": 42.697,
       "observed_buckets": 24
     },
     "signals": [
       {
         "kind": "generation_forecast",
         "domain": "pilot",
-        "ts": "2026-12-10T04:30+00:00",
+        "ts": "2026-12-10T20:15+00:00",
         "source": "offline",
-        "value": 0.013461,
+        "value": 0.078501,
         "interval_low": 0.0,
-        "interval_high": 0.177544,
+        "interval_high": 0.43406,
         "unit": "Wh",
         "meta": {
           "bucket_minutes": 15,
@@ -31,11 +31,11 @@
       {
         "kind": "generation_forecast",
         "domain": "pilot",
-        "ts": "2026-12-10T04:45+00:00",
+        "ts": "2026-12-10T20:30+00:00",
         "source": "offline",
-        "value": 0.021261,
+        "value": 0.081311,
         "interval_low": 0.0,
-        "interval_high": 0.253309,
+        "interval_high": 0.584147,
         "unit": "Wh",
         "meta": {
           "bucket_minutes": 15,
@@ -45,11 +45,11 @@
       {
         "kind": "generation_forecast",
         "domain": "pilot",
-        "ts": "2026-12-10T05:00+00:00",
+        "ts": "2026-12-10T20:45+00:00",
         "source": "offline",
-        "value": 0.029061,
+        "value": 0.084121,
         "interval_low": 0.0,
-        "interval_high": 0.31326,
+        "interval_high": 0.699967,
         "unit": "Wh",
         "meta": {
           "bucket_minutes": 15,
@@ -59,11 +59,11 @@
       {
         "kind": "generation_forecast",
         "domain": "pilot",
-        "ts": "2026-12-10T05:15+00:00",
+        "ts": "2026-12-10T21:00+00:00",
         "source": "offline",
-        "value": 0.03686,
+        "value": 0.086931,
         "interval_low": 0.0,
-        "interval_high": 0.365025,
+        "interval_high": 0.798049,
         "unit": "Wh",
         "meta": {
           "bucket_minutes": 15,
@@ -73,11 +73,11 @@
       {
         "kind": "generation_forecast",
         "domain": "pilot",
-        "ts": "2026-12-10T05:30+00:00",
+        "ts": "2026-12-10T21:15+00:00",
         "source": "offline",
-        "value": 0.04466,
+        "value": 0.089742,
         "interval_low": 0.0,
-        "interval_high": 0.41156,
+        "interval_high": 0.884796,
         "unit": "Wh",
         "meta": {
           "bucket_minutes": 15,
@@ -87,11 +87,11 @@
       {
         "kind": "generation_forecast",
         "domain": "pilot",
-        "ts": "2026-12-10T05:45+00:00",
+        "ts": "2026-12-10T21:30+00:00",
         "source": "offline",
-        "value": 0.05246,
+        "value": 0.092552,
         "interval_low": 0.0,
-        "interval_high": 0.454378,
+        "interval_high": 0.96349,
         "unit": "Wh",
         "meta": {
           "bucket_minutes": 15,
@@ -101,11 +101,11 @@
       {
         "kind": "generation_forecast",
         "domain": "pilot",
-        "ts": "2026-12-10T06:00+00:00",
+        "ts": "2026-12-10T21:45+00:00",
         "source": "offline",
-        "value": 0.060259,
+        "value": 0.095362,
         "interval_low": 0.0,
-        "interval_high": 0.494381,
+        "interval_high": 1.036083,
         "unit": "Wh",
         "meta": {
           "bucket_minutes": 15,
@@ -115,11 +115,11 @@
       {
         "kind": "generation_forecast",
         "domain": "pilot",
-        "ts": "2026-12-10T06:15+00:00",
+        "ts": "2026-12-10T22:00+00:00",
         "source": "offline",
-        "value": 0.068059,
+        "value": 0.098173,
         "interval_low": 0.0,
-        "interval_high": 0.532154,
+        "interval_high": 1.103845,
         "unit": "Wh",
         "meta": {
           "bucket_minutes": 15,
@@ -129,7 +129,7 @@
       {
         "kind": "market_forecast",
         "domain": "market",
-        "ts": "2026-12-10T04:25+00:00",
+        "ts": "2026-12-10T20:00+00:00",
         "source": "market-offline",
         "value": 0.125695,
         "interval_low": 0.11486,
@@ -168,7 +168,7 @@
       {
         "kind": "market_forecast",
         "domain": "market",
-        "ts": "2026-12-10T04:25+00:00",
+        "ts": "2026-12-10T20:00+00:00",
         "source": "market-offline",
         "value": 0.106359,
         "interval_low": 0.096369,
@@ -207,7 +207,7 @@
       {
         "kind": "market_forecast",
         "domain": "market",
-        "ts": "2026-12-10T04:25+00:00",
+        "ts": "2026-12-10T20:00+00:00",
         "source": "market-offline",
         "value": 0.095031,
         "interval_low": 0.083281,
@@ -245,6 +245,6 @@
       }
     ]
   },
-  "signature": "ymeX8T0VuTUl23i3hGffQEvfI0c/ynX5uuO+kKZGyGUXApotVtLwwevtO48gvF2pvvFGrXTRqT5aVke4FWWzBA==",
+  "signature": "fAR7Uq3tr7qe079I7I4pGa65imlGw3MdS3ExjZ/CQwQxpvaPe+yoYuJ0pCJ4RFjyU3Y6Q4G07C6HxM4kelQcBg==",
   "public_key": "mvHbZFlWqd2wvWFZMPGO1pk4AvzdK1lch26DgTw8F0s="
 }
