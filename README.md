@@ -306,12 +306,12 @@ python -m agent.main
 pytest
 ```
 
-The full agent suite runs with no network, no key and no chain. A few dependencies
-are *workspace* ones and are named rather than hidden: the tests for the sibling
-`axis_core` package skip when that package is not installed, and the `entrain_infer`
-core plus the scikit-learn datasets are needed by the genome/sensorium/organism
-tests — on a box without them those tests say so by name, which is why the full run
-is a *workspace* command, not a pip-install one.
+The full agent suite runs with no network, no key and no chain. `requirements.txt`
+carries what the tests need, including scikit-learn's bundled datasets for the
+genome/sensorium/organism tests. Two *workspace* pieces are named rather than
+hidden: the tests for the sibling `axis_core` package skip when that package is not
+installed, and the `entrain_infer` core is resolved from the sibling checkout
+`entrain/entrain-infer` (or `ENTRAIN_INFER_PATH`).
 
 
 ## Production Readiness
