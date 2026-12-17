@@ -1,7 +1,7 @@
 """Blockchain feed — Solana public RPC (no API key).
 
 On-chain activity: block height, slot, epoch. A stable, keyless RPC is used;
-DeFi TVL / gas metrics would attach as additional pluggable feeds.
+additional chain metrics (fees, account activity) would attach as pluggable feeds.
 """
 from __future__ import annotations
 
