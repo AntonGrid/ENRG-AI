@@ -28,13 +28,6 @@ The autopoietic layer sits on the same arithmetic and never re-derives any of it
 ``curiosity``              the appetite: which stream is worth asking about
 ``economy_sim``            the market: what a verdict is worth, and the rent
 ``worker``                 the body that bids, refuses, and remembers why
-``portfolio``              capital: three buckets, a cap, a whitelist, a switch
-``risk_assessment``        the verdict on somebody else's yield curve
-``interfaces``             the seam: what a venue must answer, and the mock that does
-``real_testnet_provider``  first contact: the same seam, answered by a real testnet
-``defillama_adapter``      the wild market: the same two gates, on live DeFiLlama pools
-``volatility_hunter``      the hunt: a panic is a price, a lie is a formula — and the book
-                          sizes the first one (:meth:`portfolio.Portfolio.alpha_hunting_weight`)
 =========================  ==================================================
 
 Quick start of the organism::
@@ -49,21 +42,6 @@ Quick start of the worker (the same body, now earning its rent)::
 
     python -m agent.physics.worker --iterations 120 --plot economy.png
 
-Quick start of the empire (the same body, now managing capital)::
-
-    python -m agent.physics.portfolio --steps 720 --body --against --plot empire.png
-
-Capital is handed its venue through ``interfaces.IWeb3Provider`` rather than reaching
-for one, so the same run can be pointed at a different source with one line::
-
-    provider = MockWeb3Provider()                  # the declared market
-    empire = Empire.launch(body=body, provider=provider)
-
-The same run against a chain, once an operator has a node and an address book (the key
-and the endpoint arrive from the environment and from nowhere else)::
-
-    provider = RealTestnetProvider.from_env()      # TESTNET_RPC_URL, TESTNET_PROTOCOLS
-    empire = Empire.launch(body=body, provider=provider)
 """
 from agent.physics.oscillator import (
     MEMORY_REFERENCE,
@@ -190,116 +168,6 @@ from agent.physics.plots import (
     plot_curiosity,
     plot_economy,
     plot_emergence,
-    plot_empire,
-    plot_funnel,
-)
-from agent.physics.discovery import (
-    EXECUTION_LIMIT,
-    SCAN_CV_MAX,
-    TURNOVER_FLOOR,
-    WATCHLIST_LIMIT,
-    Candidate,
-    DiscoveryReport,
-    Scanner,
-    Watchlist,
-)
-from agent.physics.market_generator import (
-    DARK_SHARE,
-    HONEST_SHARE,
-    JUNK_SHARE,
-    KIND_HONEST,
-    KIND_JUNK,
-    KIND_SCAM,
-    KINDS,
-    RUG_SHARE,
-    SCAM_SHARE,
-    MarketRecipe,
-    generate_market,
-    generate_protocols,
-    kind_of,
-    kinds_of,
-)
-from agent.physics.portfolio import (
-    BUCKETS,
-    CYCLE,
-    MIN_RECORD,
-    START_CAPITAL,
-    TARGETS,
-    Empire,
-    NaiveInvestor,
-    NotWhitelisted,
-    Portfolio,
-    PortfolioError,
-    Protocol,
-    ProtocolMarket,
-    StakeRefused,
-    WhiteList,
-    annualise,
-    implied_apy,
-    per_step_rate,
-    sim_address,
-)
-from agent.physics.interfaces import IWeb3Provider, MockWeb3Provider, NoVenueProvider
-from agent.physics.defillama_adapter import (
-    DefiLlamaError,
-    DefiLlamaMarket,
-    DefiLlamaScanner,
-    DefiLlamaUnavailable,
-    DiscoveryEngine,
-    MarketFunnel,
-    PoolFrame,
-    PoolRow,
-)
-from agent.physics.volatility_hunter import (
-    CALM,
-    DISHONEST,
-    FORMULA,
-    GROWTH,
-    PANIC,
-    THIN,
-    Dislocation,
-    Organic,
-    PanicDetector,
-    PanicEvent,
-    PanicReport,
-    PanicSignal,
-    VolatilityHunter,
-    forward_apy,
-    measure_dislocation,
-    measure_organic,
-    resting_claim,
-    robust_scale,
-)
-from agent.physics.real_testnet_provider import (
-    DryRun,
-    ProtocolBook,
-    ProtocolEntry,
-    RealTestnetProvider,
-    TestnetConfig,
-    TestnetError,
-    TestnetNotConfigured,
-    TestnetUnavailable,
-)
-from agent.physics.risk_assessment import (
-    CONVICTIONS,
-    HONEST,
-    KILL_DRAWDOWN,
-    KILL_VOLATILITY,
-    PLAUSIBLE_APY,
-    REALITY_FLOOR,
-    REPEAT_R2,
-    RESONANCE_FLOOR,
-    SCAM_TRAP,
-    SUSPECT,
-    SYNTHETIC_COLLUSION,
-    UNMEASURED,
-    VERDICTS,
-    Assessment,
-    KillSwitch,
-    Trigger,
-    evaluate_opportunity,
-    sterility_of,
-    volatility_ratio,
 )
 
 __all__ = [
@@ -409,102 +277,4 @@ __all__ = [
     "RealityOracle",
     "Worker",
     "plot_economy",
-    "plot_empire",
-    "BUCKETS",
-    "CYCLE",
-    "MIN_RECORD",
-    "START_CAPITAL",
-    "TARGETS",
-    "Empire",
-    "NaiveInvestor",
-    "NotWhitelisted",
-    "Portfolio",
-    "PortfolioError",
-    "Protocol",
-    "ProtocolMarket",
-    "StakeRefused",
-    "WhiteList",
-    "annualise",
-    "implied_apy",
-    "per_step_rate",
-    "sim_address",
-    "IWeb3Provider",
-    "MockWeb3Provider",
-    "NoVenueProvider",
-    "RealTestnetProvider",
-    "TestnetConfig",
-    "TestnetError",
-    "TestnetNotConfigured",
-    "TestnetUnavailable",
-    "ProtocolBook",
-    "ProtocolEntry",
-    "DryRun",
-    "DefiLlamaError",
-    "DefiLlamaMarket",
-    "DefiLlamaScanner",
-    "DefiLlamaUnavailable",
-    "DiscoveryEngine",
-    "MarketFunnel",
-    "PoolFrame",
-    "PoolRow",
-    "CALM",
-    "DISHONEST",
-    "FORMULA",
-    "GROWTH",
-    "PANIC",
-    "THIN",
-    "Dislocation",
-    "Organic",
-    "PanicDetector",
-    "PanicEvent",
-    "PanicReport",
-    "PanicSignal",
-    "VolatilityHunter",
-    "forward_apy",
-    "measure_dislocation",
-    "measure_organic",
-    "resting_claim",
-    "robust_scale",
-    "CONVICTIONS",
-    "HONEST",
-    "KILL_DRAWDOWN",
-    "KILL_VOLATILITY",
-    "PLAUSIBLE_APY",
-    "REALITY_FLOOR",
-    "REPEAT_R2",
-    "RESONANCE_FLOOR",
-    "SCAM_TRAP",
-    "SUSPECT",
-    "SYNTHETIC_COLLUSION",
-    "UNMEASURED",
-    "VERDICTS",
-    "Assessment",
-    "KillSwitch",
-    "Trigger",
-    "evaluate_opportunity",
-    "sterility_of",
-    "volatility_ratio",
-    "EXECUTION_LIMIT",
-    "SCAN_CV_MAX",
-    "TURNOVER_FLOOR",
-    "WATCHLIST_LIMIT",
-    "Candidate",
-    "DiscoveryReport",
-    "Scanner",
-    "Watchlist",
-    "DARK_SHARE",
-    "HONEST_SHARE",
-    "JUNK_SHARE",
-    "KIND_HONEST",
-    "KIND_JUNK",
-    "KIND_SCAM",
-    "KINDS",
-    "RUG_SHARE",
-    "SCAM_SHARE",
-    "MarketRecipe",
-    "generate_market",
-    "generate_protocols",
-    "kind_of",
-    "kinds_of",
-    "plot_funnel",
 ]

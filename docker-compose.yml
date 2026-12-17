@@ -3,18 +3,13 @@
 #   cp .env.example .env      # fill in only what the workload needs
 #   mkdir -p data && sudo chown 10001:10001 data   # the image runs as uid 10001
 #   docker compose up -d --build
-#   docker compose logs -f trader
+#   docker compose logs -f trainer
 #
-# One image, three services, and the default one hunts:
+# One image, two services, and the default one trains:
 #
-#   trader   (default)  the trading cycle: vault book → DeFiLlama → the hunter's verdict
-#                       → a size cut to a fifth of the wallet → a stake, or the log of
-#                       the stake it would have sent. `DRY_RUN` in `.env` decides which.
-#   trainer  (profile)  the self-training loop. Behind `--profile training`, because a
-#                       box that is hunting should not also be re-fitting itself every
-#                       hour unless someone asked for it:
-#                         docker compose --profile training up -d trainer
-#   coherence (profile) a one-shot job, on demand, never by accident:
+#   trainer   (default)  the self-training loop: the digital-train pipeline, on a
+#                        schedule, remembered in `/data/digital_state.json`.
+#   coherence (profile)  a one-shot job, on demand, never by accident:
 #                         docker compose run --rm coherence
 #
 # Compose v2 (`docker compose`) is assumed; every key here exists in 2.20+
@@ -44,32 +39,10 @@ x-common: &common
       max-file: "3"
 
 services:
-  # The hunt. A cycle every `TRADE_INTERVAL` seconds (default 300): read the book from
-  # the chain, read the market, size against the wallet **as it is now**, and either
-  # sign or print what it would have signed. `DRY_RUN=1` (or unset) signs nothing.
-  trader:
-    <<: *common
-    command:
-      - python
-      - -m
-      - agent.trade.loop
-      - --loop
-      - --interval
-      - "${TRADE_INTERVAL:-300}"
-      - --state
-      - /data/trader_state.json
-      - --json
-      - /data/trader_cycle.json
-    restart: unless-stopped
-    init: true
-    stop_grace_period: 30s
-
-  # The mathematics, on a schedule. Kept on purpose: the trader decides with the model
-  # this job trains, and a box that can run both should be able to say so.
+  # The mathematics, on a schedule: the self-training loop writes its state file
+  # every cycle, and that file is what the image's health check reads.
   trainer:
     <<: *common
-    profiles:
-      - training
     command:
       - python
       - -m
